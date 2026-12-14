@@ -1,19 +1,44 @@
-import sys,os,glob
+"""Tiny LIS: patience-sorting tails with bisect, O(n log n) per case."""
+import sys, os, glob
 from bisect import bisect_left
+
+
 def solve(data):
-    n=list(map(int,data.split()))
-    if not n:return ""
-    t=n[0];i=1;out=[]
+    nums = list(map(int, data.split()))
+    if not nums:
+        return ""
+    t = nums[0]
+    i = 1
+    out = []
     for _ in range(t):
-        N=n[i];i+=1;a=n[i:i+N];i+=N;tails=[]
+        n = nums[i]
+        i += 1
+        a = nums[i:i + n]
+        i += n
+        tails = []
         for x in a:
-            j=bisect_left(tails,x)
-            if j==len(tails):tails.append(x)
-            else:tails[j]=x
+            j = bisect_left(tails, x)
+            if j == len(tails):
+                tails.append(x)
+            else:
+                tails[j] = x
         out.append(str(len(tails)))
-    return "\n".join(out)+"\n"
-ins=sorted(glob.glob("/input/*.in"))
-if ins:
-    os.makedirs("/output",exist_ok=True)
-    for p in ins:open("/output/"+os.path.basename(p)[:-3]+".out","w").write(solve(open(p).read()))
-else:sys.stdout.write(solve(sys.stdin.read()))
+    return "\n".join(out) + "\n"
+
+
+def main():
+    ins = sorted(glob.glob("/input/*.in"))
+    if ins:
+        os.makedirs("/output", exist_ok=True)
+        for p in ins:
+            o = "/output/" + os.path.basename(p)[:-3] + ".out"
+            with open(p) as f:
+                result = solve(f.read())
+            with open(o, "w") as f:
+                f.write(result)
+    else:
+        sys.stdout.write(solve(sys.stdin.read()))
+
+
+if __name__ == "__main__":
+    main()
